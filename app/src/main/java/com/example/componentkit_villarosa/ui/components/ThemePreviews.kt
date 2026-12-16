@@ -116,19 +116,3 @@ private fun KitRatingBarPreview() {
         }
     }
 }
-
-@ThemePreviews
-@Composable
-private fun ExtensionPreview() {
-    AppTheme(dynamicColor = false) {
-        Surface {
-            androidx.compose.foundation.layout.Column(modifier = Modifier.padding(16.dp)) {
-                // Example for KitRatingBar:
-                KitRatingBar(rating = 3, onRatingChange = {})
-                // Example for KitSearchBar:
-                KitSearchBar(value = "", onValueChange = {})
-            }
-        }
-    }
-}
-
