@@ -1,15 +1,16 @@
 package com.example.componentkit_villarosa.ui.components
 
 import android.content.res.Configuration
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.example.componentkit_villarosa.ui.theme.AppTheme
 
 @Preview(name = "Light", showBackground = true)
@@ -38,7 +39,7 @@ private fun KitButtonPreview() {
 private fun KitTextFieldPreview() {
     AppTheme(dynamicColor = false) {
         Surface {
-            androidx.compose.foundation.layout.Column(modifier = Modifier.padding(16.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 KitTextField(
                     value = "Juan",
                     onValueChange = {},
@@ -77,7 +78,7 @@ private fun StatusChipPreview() {
 private fun KitCardPreview() {
     AppTheme(dynamicColor = false) {
         Surface {
-            androidx.compose.foundation.layout.Column(modifier = Modifier.padding(16.dp)) {
+            Column(modifier = Modifier.padding(16.dp)) {
                 KitCard(
                     title = "Lab 2-D",
                     subtitle = "Tap to see details",
@@ -100,3 +101,34 @@ private fun KitCardPreview() {
         }
     }
 }
+
+@ThemePreviews
+@Composable
+private fun KitRatingBarPreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            Row(modifier = Modifier.padding(16.dp)) {
+                KitRatingBar(
+                    rating = 3,
+                    onRatingChange = {},
+                )
+            }
+        }
+    }
+}
+
+@ThemePreviews
+@Composable
+private fun ExtensionPreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            androidx.compose.foundation.layout.Column(modifier = Modifier.padding(16.dp)) {
+                // Example for KitRatingBar:
+                KitRatingBar(rating = 3, onRatingChange = {})
+                // Example for KitSearchBar:
+                KitSearchBar(value = "", onValueChange = {})
+            }
+        }
+    }
+}
+
